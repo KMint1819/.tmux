@@ -19,7 +19,7 @@ Installing in `~`:
 cd
 git clone git@github.com:KMint1819/.tmux.git
 ln -s -f .tmux/.tmux.conf
-cp .tmux/.tmux.conf.local .
+ln -s -f .tmux/.tmux.conf.local .
 ```
 
 ❗️ You should never alter the main `.tmux.conf` or `tmux.conf` file. If you do,
@@ -195,6 +195,23 @@ variables that allow you to alter different behaviors. Upon successful
 installation, pressing `<prefix> e` will open your `.local` customization file
 copy with the editor defined by the `$EDITOR` environment variable (defaults to
 `vim` when empty).
+
+### Restoring sessions
+
+The configuration uses [tmux-resurrect] and [tmux-continuum] to save sessions
+and pane contents every five minutes. Starting tmux automatically installs the
+plugins on a new machine. Use `<prefix> C-s` to save manually and `<prefix> C-r`
+to restore manually.
+
+Saved Claude Code conversations resume in their original panes when the Claude
+process metadata is present. Refitting after restore, attachment, and terminal
+resizing removes the old sizing lock while keeping custom pane proportions.
+Session names, pane indexes, and working directories must still match the last
+snapshot. Claude resume needs a current CLI version that stores process metadata
+in `~/.claude/sessions`. Older metadata from custom hooks is also supported.
+
+[tmux-resurrect]: https://github.com/tmux-plugins/tmux-resurrect
+[tmux-continuum]: https://github.com/tmux-plugins/tmux-continuum
 
 ### Enabling the Powerline look
 
